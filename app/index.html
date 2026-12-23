@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- Interdit à la page de contacter un autre site : les données ne peuvent pas partir ailleurs. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-title" content="HELO">
+  <meta name="format-detection" content="telephone=no">
+  <title>HELO</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icones/icone-192.png">
+  <link rel="apple-touch-icon" href="icones/icone-180.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <main>
+    <section class="ecran" data-ecran="accueil">
+      <h1 tabindex="-1">Accueil</h1>
+      <div class="vide">
+        <h2>Bienvenue</h2>
+        <p>Ici, tu verras d’un coup d’œil ce qu’il te reste pour le mois.</p>
+        <p>L’app est en construction : tu pourras bientôt noter ta première dépense avec le bouton +.</p>
+      </div>
+    </section>
+
+    <section class="ecran" data-ecran="historique" hidden>
+      <h1 tabindex="-1">Historique</h1>
+      <div class="vide">
+        <h2>Rien pour l’instant</h2>
+        <p>Tes dépenses et tes revenus seront rangés ici, mois par mois.</p>
+      </div>
+    </section>
+
+    <section class="ecran" data-ecran="bilan" hidden>
+      <h1 tabindex="-1">Bilan</h1>
+      <div class="vide">
+        <h2>Pas encore de graphique</h2>
+        <p>Tu verras ici où part ton argent et si ton objectif d’épargne est bien protégé.</p>
+      </div>
+    </section>
+
+    <section class="ecran" data-ecran="reglages" hidden>
+      <h1 tabindex="-1">Réglages</h1>
+      <div id="aide-installation" class="carte" hidden>
+        <h2>Installer l’app sur ton iPhone</h2>
+        <ol>
+          <li>Ouvre cette page dans Safari.</li>
+          <li>Touche le bouton Partager. S’il n’est pas visible, touche d’abord les trois points.</li>
+          <li>Choisis « Sur l’écran d’accueil », puis « Ajouter ».</li>
+        </ol>
+        <p>Ouvre ensuite toujours l’app avec son icône : Safari et l’icône ne partagent pas leurs données.</p>
+      </div>
+      <div class="carte">
+        <h2>Tes données</h2>
+        <p>Tout reste sur ton téléphone. Rien n’est envoyé sur Internet.</p>
+        <p id="etat-hors-ligne" role="status">Préparation du mode hors ligne…</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="mise-a-jour" class="bandeau" role="status" hidden>
+    <span>Une nouvelle version est prête.</span>
+    <button type="button" id="bouton-mise-a-jour">Actualiser</button>
+  </div>
+
+  <button type="button" id="bouton-ajouter" class="bouton-ajouter" aria-label="Ajouter une opération" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+
+  <nav class="onglets" aria-label="Navigation principale">
+    <a href="#accueil" data-onglet="accueil">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>
+      <span>Accueil</span>
+    </a>
+    <a href="#historique" data-onglet="historique">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>
+      <span>Historique</span>
+    </a>
+    <a href="#bilan" data-onglet="bilan">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-5"/></svg>
+      <span>Bilan</span>
+    </a>
+    <a href="#reglages" data-onglet="reglages">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+      <span>Réglages</span>
+    </a>
+  </nav>
+
+  <dialog id="feuille-ajout" class="feuille" aria-labelledby="titre-ajout">
+    <h2 id="titre-ajout">Ajouter une opération</h2>
+    <p>La saisie arrive bientôt. C’est ici que tu noteras le montant et la catégorie.</p>
+    <form method="dialog"><button class="bouton-principal">Fermer</button></form>
+  </dialog>
+</body>
+</html>

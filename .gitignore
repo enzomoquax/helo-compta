@@ -1,0 +1,6 @@
+.DS_Store
+node_modules/
+# Données personnelles : jamais dans ce dépôt public
+sauvegardes/
+*.helo.json
+*.csv
